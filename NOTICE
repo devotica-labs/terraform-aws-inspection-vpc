@@ -1,0 +1,9 @@
+terraform-aws-inspection-vpc
+Copyright 2026 Devotica Labs
+
+This product includes software developed at Devotica Labs
+(https://github.com/devotica-labs).
+
+The module is designed to compose with the Devotica terraform-aws-transit-gateway
+and terraform-aws-network-firewall modules (Apache License 2.0). No code from
+third-party projects is included.

@@ -1,0 +1,55 @@
+# ---------------------------------------------------------------------------
+# CI for terraform-aws-inspection-vpc — uses the central reusable workflow from
+# devotica-labs/terraform-shared-config so every module repo enforces the
+# same standard (fmt, validate, tflint, tfsec, gitleaks, terraform-docs,
+# conftest against the central terraform-policies pack, terraform test,
+# checkov, examples build). Module-specific Rego (policies/) runs in policy.yml
+# because the shared conftest job only loads the central pack.
+# ---------------------------------------------------------------------------
+
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Least privilege by default; no job assumes an AWS role, so no id-token.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    uses: devotica-labs/terraform-shared-config/.github/workflows/terraform-module-ci.yml@5c119a030b1c0a9333d9c937ab64c3952ad3072a # v1 as of 2026-11-12
+    permissions:
+      # The shared terraform-docs job declares contents: write; a reusable workflow
+      # cannot be granted less than its jobs request.
+      contents: write
+      pull-requests: write
+    with:
+      terraform-version: "1.11.4"
+      working-directory: "."
+      terraform-docs-auto-update: true
+      examples-build-targets: '["basic","complete","ci"]'
+      conftest-plan-from: "examples/ci"
+    secrets:
+      INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
+
+  policy:
+    uses: ./.github/workflows/policy.yml
+
+  all_green:
+    if: always()
+    needs: [ci, policy]
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Require all blocking gates
+        env:
+          CI_RESULT: ${{ needs.ci.result }}
+          POLICY_RESULT: ${{ needs.policy.result }}
+        run: test "$CI_RESULT" = success && test "$POLICY_RESULT" = success
