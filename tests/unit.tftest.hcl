@@ -199,14 +199,14 @@ run "cloudwatch_flow_logs" {
   command = apply # Mock provider only: no AWS API calls.
   variables {
     flow_logs_cloudwatch_enabled = true
-    kms_key_arn                  = "arn:aws:kms:ap-south-1:123456789012:key/11111111-1111-1111-1111-111111111111"
+    kms_key_arn                  = "arn:aws:kms:ap-south-1:111122223333:key/11111111-1111-1111-1111-111111111111"
   }
   assert {
     condition     = aws_cloudwatch_log_group.flow_logs[0].name == "/aws/vpc/flow-logs/ivpc-test" && aws_cloudwatch_log_group.flow_logs[0].kms_key_id == var.kms_key_arn && aws_cloudwatch_log_group.flow_logs[0].retention_in_days == 365
     error_message = "The CloudWatch log group must be KMS-encrypted with 365-day default retention."
   }
   assert {
-    condition     = jsondecode(aws_iam_role.flow_logs[0].assume_role_policy).Statement[0].Condition.StringEquals["aws:SourceAccount"] == "123456789012"
+    condition     = jsondecode(aws_iam_role.flow_logs[0].assume_role_policy).Statement[0].Condition.StringEquals["aws:SourceAccount"] == "111122223333"
     error_message = "The delivery role must be scoped with aws:SourceAccount."
   }
   assert {
@@ -218,7 +218,7 @@ run "cloudwatch_flow_logs" {
 run "alarms_created_when_sns_set" {
   command = plan
   variables {
-    alarm_sns_topic_arn = "arn:aws:sns:ap-south-1:123456789012:network-alerts"
+    alarm_sns_topic_arn = "arn:aws:sns:ap-south-1:111122223333:network-alerts"
   }
   assert {
     condition     = length(aws_cloudwatch_metric_alarm.nat_error_port_allocation) == 3 && length(aws_cloudwatch_metric_alarm.nat_connection_error) == 3

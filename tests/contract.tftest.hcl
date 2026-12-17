@@ -19,7 +19,7 @@ variables {
   }
   flow_logs_s3_bucket_arn = "arn:aws:s3:::devotica-log-archive-ap-south-1"
   spoke_cidrs             = ["10.0.0.0/8"]
-  alarm_sns_topic_arn     = "arn:aws:sns:ap-south-1:123456789012:network-alerts"
+  alarm_sns_topic_arn     = "arn:aws:sns:ap-south-1:111122223333:network-alerts"
   tags                    = { Project = "network-foundation", Owner = "platform", CostCenter = "PLATFORM" }
 }
 
