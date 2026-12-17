@@ -1,7 +1,7 @@
 # Shared mock values for unit and contract tests. No AWS calls are made.
 
 mock_data "aws_caller_identity" {
-  defaults = { account_id = "123456789012", arn = "arn:aws:iam::123456789012:role/devotica-ci" }
+  defaults = { account_id = "111122223333", arn = "arn:aws:iam::111122223333:role/devotica-ci" }
 }
 
 mock_data "aws_region" {
@@ -13,7 +13,7 @@ mock_data "aws_partition" {
 }
 
 mock_resource "aws_vpc" {
-  defaults = { id = "vpc-0123456789abcdef0", arn = "arn:aws:ec2:ap-south-1:123456789012:vpc/vpc-0123456789abcdef0" }
+  defaults = { id = "vpc-0123456789abcdef0", arn = "arn:aws:ec2:ap-south-1:111122223333:vpc/vpc-0123456789abcdef0" }
 }
 
 mock_resource "aws_subnet" {
@@ -57,13 +57,13 @@ mock_resource "aws_flow_log" {
 }
 
 mock_resource "aws_cloudwatch_log_group" {
-  defaults = { arn = "arn:aws:logs:ap-south-1:123456789012:log-group:/aws/vpc/flow-logs/ivpc-test" }
+  defaults = { arn = "arn:aws:logs:ap-south-1:111122223333:log-group:/aws/vpc/flow-logs/ivpc-test" }
 }
 
 mock_resource "aws_iam_role" {
-  defaults = { arn = "arn:aws:iam::123456789012:role/ivpc-test-vpc-flow-logs" }
+  defaults = { arn = "arn:aws:iam::111122223333:role/ivpc-test-vpc-flow-logs" }
 }
 
 mock_resource "aws_cloudwatch_metric_alarm" {
-  defaults = { arn = "arn:aws:cloudwatch:ap-south-1:123456789012:alarm:ivpc-test-nat" }
+  defaults = { arn = "arn:aws:cloudwatch:ap-south-1:111122223333:alarm:ivpc-test-nat" }
 }

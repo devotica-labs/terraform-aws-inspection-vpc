@@ -33,7 +33,7 @@ module "inspection_vpc" {
 
   flow_logs_s3_bucket_arn = "arn:aws:s3:::example-network-archive"
   spoke_cidrs             = ["10.0.0.0/8"]
-  alarm_sns_topic_arn     = "arn:aws:sns:ap-south-1:123456789012:example-network-alerts"
+  alarm_sns_topic_arn     = "arn:aws:sns:ap-south-1:111122223333:example-network-alerts"
 
   tags = {
     Project    = "network-foundation"
